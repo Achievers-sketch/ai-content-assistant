@@ -1,0 +1,54 @@
+name: Package ContentPilot AI skill
+
+on:
+  push:
+    branches:
+      - agensi-skill-v1
+    paths:
+      - "agensi-skill/**"
+      - ".github/workflows/package-agensi-skill.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out skill branch
+        uses: actions/checkout@v4
+      - name: Validate package and build ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f agensi-skill/SKILL.md
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("agensi-skill/SKILL.md")
+          text = p.read_text(encoding="utf-8")
+          if not text.startswith("---\\n"):
+              raise SystemExit("SKILL.md must start with YAML frontmatter")
+          match = re.search(r"^---\\n(.*?)\\n---\\n", text, re.S)
+          if not match:
+              raise SystemExit("SKILL.md frontmatter is not closed")
+          front = match.group(1)
+          for key in ("name:", "description:"):
+              if not re.search(rf"^{re.escape(key)}\\s*\\S", front, re.M):
+                  raise SystemExit(f"Missing required frontmatter field: {key}")
+          if len(list(Path("agensi-skill").rglob("*"))) > 1000:
+              raise SystemExit("Package contains too many entries")
+          print("Frontmatter and package structure checks passed.")
+          PY
+          cd agensi-skill
+          zip -r ../contentpilot-ai-1.0.0.zip . -x "*.DS_Store" "__MACOSX/*" "*.pyc" "__pycache__/*"
+          cd ..
+          unzip -l contentpilot-ai-1.0.0.zip
+      - name: Upload skill ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: contentpilot-ai-1.0.0
+          path: contentpilot-ai-1.0.0.zip
+          if-no-files-found: error
+          retention-days: 14
