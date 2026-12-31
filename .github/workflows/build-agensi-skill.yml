@@ -1,0 +1,76 @@
+name: Build Agensi skill package
+
+on:
+  push:
+    branches:
+      - agensi-skill-v1
+    paths:
+      - "agensi-skill/**"
+      - ".github/workflows/build-agensi-skill.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate skill manifest and package
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          import zipfile
+
+          root = Path("agensi-skill")
+          manifest = root / "SKILL.md"
+          if not manifest.is_file():
+              raise SystemExit("ERROR: agensi-skill/SKILL.md is missing")
+
+          text = manifest.read_text(encoding="utf-8")
+          if not text.startswith("---\n"):
+              raise SystemExit("ERROR: SKILL.md must begin with YAML frontmatter")
+          parts = text.split("---", 2)
+          if len(parts) < 3:
+              raise SystemExit("ERROR: SKILL.md frontmatter is not closed")
+          frontmatter = parts[1]
+          for field in ("name", "description"):
+              if not re.search(rf"(?m)^{field}:\\s*\\S", frontmatter):
+                  raise SystemExit(f"ERROR: required frontmatter field '{field}' is missing")
+
+          files = sorted(p for p in root.rglob("*") if p.is_file())
+          if not files:
+              raise SystemExit("ERROR: skill package is empty")
+          forbidden = {".env", ".DS_Store"}
+          for path in files:
+              if path.name in forbidden or "__pycache__" in path.parts:
+                  raise SystemExit(f"ERROR: unexpected file in package: {path}")
+
+          output = Path("dist/contentpilot-ai.zip")
+          output.parent.mkdir(parents=True, exist_ok=True)
+          with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+              for path in files:
+                  archive.write(path, path.relative_to(root).as_posix())
+
+          with zipfile.ZipFile(output) as archive:
+              names = archive.namelist()
+              if "SKILL.md" not in names:
+                  raise SystemExit("ERROR: SKILL.md is not at ZIP root")
+              if any(name.startswith("agensi-skill/") for name in names):
+                  raise SystemExit("ERROR: ZIP has an unwanted parent folder")
+
+          print(f"Validated {len(files)} files; created {output} ({output.stat().st_size} bytes)")
+          print("\n".join(f" - {p.relative_to(root)}" for p in files))
+          PY
+
+      - name: Upload marketplace ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: contentpilot-ai-agensi-package
+          path: dist/contentpilot-ai.zip
+          if-no-files-found: error
+          retention-days: 14
