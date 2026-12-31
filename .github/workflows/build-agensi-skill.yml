@@ -39,7 +39,7 @@ jobs:
               raise SystemExit("ERROR: SKILL.md frontmatter is not closed")
           frontmatter = parts[1]
           for field in ("name", "description"):
-              if not re.search(rf"(?m)^{field}:\\s*\\S", frontmatter):
+              if not re.search(rf"(?m)^{field}:\s*\S", frontmatter):
                   raise SystemExit(f"ERROR: required frontmatter field '{field}' is missing")
 
           files = sorted(p for p in root.rglob("*") if p.is_file())
