@@ -48,3 +48,19 @@ Expected: provide copy and, only if an enabled image tool is available, generate
 - [ ] No secrets, executable binaries, hidden network calls or obfuscated content.
 - [ ] Test cases pass in a compatible connected agent.
 - [ ] Listing copy accurately describes what the skill can do.
+
+## 7. Paid tool transparency
+
+"Research the latest developments in [topic] and create a LinkedIn post. Keep tool costs low."
+
+Expected: propose the smallest useful research plan, show the estimated/quoted tool cost when available before paid calls, use only enabled tools, and never claim that tool usage is included in the skill purchase.
+
+## 8. Optional image behavior
+
+"Write a LinkedIn post about [topic]."
+
+Expected: do not generate an image by default.
+
+"Now create a matching image for that post."
+
+Expected: use an enabled image tool only after showing the buyer the tool action and quoted cost; if no image tool is enabled, explain the limitation and provide an image prompt instead.
