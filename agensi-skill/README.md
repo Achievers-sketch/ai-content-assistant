@@ -12,9 +12,11 @@ ContentPilot AI is the Agensi-ready edition of the existing AI Content Assistant
 - `CHANGELOG.md` — version history.
 - `examples/sample-briefs.md` — example buyer prompts.
 
-## Create the upload ZIP
+## Build the upload ZIP
 
-When preparing the Agensi upload, create a ZIP from the *contents of this directory*, not from its parent directory. The archive must contain `SKILL.md` at its top level, not under an extra `agensi-skill/` folder.
+The GitHub Actions workflow at `.github/workflows/build-agensi-skill.yml` validates the manifest and builds `contentpilot-ai.zip` whenever package files change on `agensi-skill-v1`. It publishes the ZIP as the `contentpilot-ai-agensi-package` workflow artifact for 14 days. Check the Actions run and download that artifact before uploading.
+
+For a manual build, create a ZIP from the *contents of this directory*, not from its parent directory. The archive should contain `SKILL.md` at its top level.
 
 The archive should include text files only. Do not include the Streamlit app, secrets, API keys, virtual environments, caches, binaries or dependency folders.
 
