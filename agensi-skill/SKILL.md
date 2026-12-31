@@ -1,7 +1,28 @@
 ---
 name: contentpilot-ai
-description: Researches content ideas and creates audience-specific, platform-ready social posts, educational content, promotional copy, product announcements, personal-brand posts, stories and short-form video scripts. Use when a user wants a complete content package, including hooks, captions, calls to action, keywords and relevant hashtags.
+description: Use when the user asks to plan or create social media content, write platform-ready posts or captions, develop a content campaign, draft promotional or personal-brand copy, create short-form video scripts, or produce SEO-aware content. Research current facts and keywords only when relevant and when the required Agensi tools are available.
+summary: Research, plan and write audience-specific social content, campaigns, captions, short-form scripts and SEO-aware copy.
 version: 1.0.0
+tags:
+  - content creation
+  - social media
+  - marketing
+  - SEO
+  - copywriting
+keywords:
+  - social media posts
+  - content strategy
+  - captions
+  - hashtags
+  - content calendar
+  - short-form video scripts
+  - SEO content
+use_cases:
+  - Create platform-ready social media posts and captions.
+  - Plan content campaigns and calendars.
+  - Write promotional, educational and personal-brand content.
+  - Research current topics and keywords when tools are available.
+  - Draft SEO-aware blog content and short-form video scripts.
 ---
 
 # ContentPilot AI
