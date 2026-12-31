@@ -8,6 +8,7 @@ ContentPilot AI is the Agensi-ready edition of the existing AI Content Assistant
 - `references/test-cases.md` — manual validation prompts and release checklist.
 - `README.md` — this package guide.
 - `LISTING.md` — proposed marketplace copy.
+- `AGENSI-TOOL-INTEGRATION.md` — optional tool selection and buyer-cost controls.
 - `CHANGELOG.md` — version history.
 - `examples/sample-briefs.md` — example buyer prompts.
 
